@@ -104,11 +104,11 @@
     .question:first-child { padding-top: 0; border-top: 0; }
     .question-title { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 13px; font-weight: 750; }
     .selected-readout { color: var(--teal-dark); font-size: 15px; font-weight: 700; }
-    .scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-    .scale-option { position: relative; width: 100%; min-width: 48px; min-height: 76px; padding: 8px 4px; border: 1px solid var(--line); border-radius: 14px; color: var(--ink-soft); background: #fff; font-size: 13px; line-height: 1.25; transition: border .2s ease, background .2s ease, transform .2s ease; }
-    .scale-option > span { display: block; white-space: nowrap; font-size: 12px; letter-spacing: -.05em; }
+    .scale { display: grid; grid-template-columns: repeat(5, minmax(56px, 1fr)); gap: 8px; overflow-x: auto; padding-bottom: 3px; }
+    .scale-option { position: relative; width: 100%; min-width: 56px; min-height: 76px; padding: 8px 4px; border: 1px solid var(--line); border-radius: 14px; color: var(--ink-soft); background: #fff; font-size: 13px; line-height: 1.25; transition: border .2s ease, background .2s ease, transform .2s ease; }
+    .scale-option > span { display: block; white-space: normal; font-size: 13px; letter-spacing: 0; }
     .scale-option:hover { transform: translateY(-2px); border-color: #9ab8ad; }
-    .scale-option[aria-pressed="true"] { border: 2px solid var(--teal); color: var(--teal-dark); background: var(--teal-wash); font-weight: 700; }
+    .scale-option[aria-pressed="true"] { border: 3px solid var(--teal); color: var(--teal-dark); background: var(--teal-wash); font-weight: 700; }
     .scale-option[aria-pressed="true"]::after { content: "✓"; position: absolute; top: 5px; right: 7px; color: var(--teal-dark); font-size: 15px; font-weight: 800; line-height: 1; }
     .face { display: block; width: 42px; height: 42px; margin: 0 auto 5px; color: currentColor; }
     .choice-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
@@ -134,7 +134,7 @@
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 9px; }
     .chip { min-height: 48px; padding: 6px 13px; border: 1px solid var(--line); border-radius: 99px; color: var(--ink-soft); background: #fff; font-size: 15px; }
     .chip[aria-pressed="true"] { color: var(--teal-dark); border-color: #79a399; background: var(--teal-wash); }
-    .small-help { color: var(--ink-faint); font-size: 13px; line-height: 1.6; }
+    .small-help { color: var(--ink-faint); font-size: 14px; line-height: 1.6; }
     .contacts { display: grid; gap: 11px; }
     .contact-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; }
     .remove-contact { display: grid; place-items: center; width: 45px; height: 45px; border-radius: 12px; color: var(--ink-soft); background: var(--surface-quiet); }
@@ -165,7 +165,8 @@
     .period[aria-pressed="true"] { color: #fff; background: var(--teal); }
     .chart-wrap { overflow: hidden; width: 100%; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
     #chart { display: block; width: 100%; height: 290px; }
-    .chart-empty { padding: 48px 20px; color: var(--ink-soft); text-align: center; }
+    .chart-empty { display: grid; justify-items: center; gap: 16px; padding: 48px 20px; color: var(--ink-soft); text-align: center; }
+    .chart-empty p { margin: 0; }
     .gentle-callout { display: flex; gap: 12px; align-items: start; margin-top: 17px; padding: 16px; border-radius: 14px; color: #6b5729; background: var(--yellow-wash); }
     .gentle-callout svg { flex: 0 0 auto; margin-top: 3px; }
     .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 15px; }
@@ -190,6 +191,8 @@
     .toast { position: fixed; z-index: 10; left: 50%; bottom: 24px; transform: translate(-50%, 120px); display: flex; align-items: center; gap: 9px; min-height: 52px; padding: 0 18px; border-radius: 14px; color: #fff; background: var(--teal-dark); box-shadow: var(--shadow); opacity: 0; transition: transform .18s ease, opacity .18s ease; }
     .toast.show { transform: translate(-50%, 0); opacity: 1; }
     .bottom-nav { display: none; }
+    .view[data-view-panel="checkin"], .view[data-view-panel="plan"] { padding-bottom: 96px; }
+    #view-checkin.active #save-checkin, #view-plan.active #save-plan { position: fixed; z-index: 6; right: 24px; bottom: calc(24px + env(safe-area-inset-bottom)); min-width: 180px; min-height: 56px; box-shadow: var(--shadow); }
     .save-state { display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; color: var(--teal); font-size: 14px; font-weight: 700; }
     .save-state.draft { color: var(--yellow); }
     .danger-zone { margin-top: 18px; padding: 20px; border: 1px solid #d9a59e; border-radius: var(--radius-md); background: var(--red-wash); }
@@ -217,7 +220,7 @@
       .section-head { align-items: start; flex-direction: column; gap: 7px; }
       .panel { padding: 21px 17px; border-radius: 21px; }
       .scale-option { min-height: 88px; padding-inline: 2px; font-size: 13px; }
-      .scale-option > span { font-size: 11px; letter-spacing: -.06em; }
+      .scale-option > span { font-size: 13px; letter-spacing: 0; }
       .choice-grid { grid-template-columns: repeat(2,1fr); }
       .contact-row { grid-template-columns: 1fr 1fr auto; }
       .breath { grid-template-columns: 1fr; justify-items: center; text-align: center; }
@@ -230,6 +233,7 @@
       .bottom-nav button:nth-child(2) span, .bottom-nav button:nth-child(3) span, .bottom-nav button:nth-child(5) span { transform: scaleX(.7); transform-origin: center; }
       .bottom-nav button[aria-current="page"] { color: var(--teal-dark); background: var(--teal-wash); font-weight: 700; }
       .bottom-nav svg { width: 24px; height: 24px; }
+      #view-checkin.active #save-checkin, #view-plan.active #save-plan { left: 16px; right: 16px; bottom: calc(10px + 72px + 12px + env(safe-area-inset-bottom)); width: auto; min-width: 0; }
       .toast { bottom: 176px; max-width: calc(100vw - 32px); }
     }
     @media (min-width: 900px) {
@@ -303,7 +307,7 @@
         <section class="view" id="view-reflection" data-view-panel="reflection">
           <button class="back-button" data-view="home"><svg width="18" height="18"><use href="#icon-back"/></svg>ホームへ</button>
           <div class="section-head"><div><div class="eyebrow">記録をふりかえる</div><h2>ふりかえり</h2><p>記録した変化を、訪問で話すきっかけに。</p></div></div>
-          <div class="panel"><div class="periods"><button class="period" data-period="14" aria-pressed="true">直近14日</button><button class="period" data-period="30" aria-pressed="false">直近30日</button></div><div class="chart-toolbar" id="metric-toggles"></div><div class="chart-wrap"><svg id="chart" viewBox="0 0 760 290" role="img" aria-label="調子の記録グラフ"></svg><div id="chart-empty" class="chart-empty hidden">まだ記録がありません。まずは「きょうの調子」を記録してみましょう。</div></div><div id="gentle-callout" class="gentle-callout hidden"><svg width="20" height="20"><use href="#icon-info"/></svg><span>黄や赤のサインに当てはまる日が続いています。よければ訪問で相談してみましょう。</span></div></div>
+          <div class="panel"><div class="periods"><button class="period" data-period="14" aria-pressed="true">直近14日</button><button class="period" data-period="30" aria-pressed="false">直近30日</button></div><div class="chart-toolbar" id="metric-toggles"></div><div class="chart-wrap"><svg id="chart" viewBox="0 0 760 290" role="img" aria-label="調子の記録グラフ"></svg><div id="chart-empty" class="chart-empty hidden"><p>まだ記録がありません。きょうの調子を記録すると、ここに線が出ます</p><button class="button button-teal" data-view="checkin">きょうの調子を記録する</button></div></div><div id="gentle-callout" class="gentle-callout hidden"><svg width="20" height="20"><use href="#icon-info"/></svg><span>黄や赤のサインに当てはまる日が続いています。よければ訪問で相談してみましょう。</span></div></div>
           <div class="panel"><div class="panel-header"><div><h3>記録の一覧</h3><p>最近の記録を確認できます。</p></div></div><div class="table-scroll"><table><thead><tr><th>日付</th><th>気分</th><th>睡眠</th><th>食欲</th><th>不安</th><th>疲れ</th><th>お薬</th></tr></thead><tbody id="records-table"></tbody></table></div></div>
         </section>
 
@@ -311,7 +315,7 @@
           <button class="back-button" data-view="home"><svg width="18" height="18"><use href="#icon-back"/></svg>ホームへ</button>
           <div class="crisis-intro"><div class="eyebrow">つらいときのために</div><h2>いまつらいとき</h2><p>ここでは、赤の計画と連絡先を確認できます。できそうなことを、ひとつずつ。</p></div>
           <div class="crisis-grid"><div class="panel crisis-card"><h3>自分でできること</h3><div id="crisis-self" class="small-help">計画に登録した内容がここに表示されます。</div></div><div class="panel crisis-card"><h3>まわりにしてほしいこと</h3><div id="crisis-others" class="small-help">計画に登録した内容がここに表示されます。</div></div></div>
-          <div class="panel contact-card"><div class="panel-header"><div><h3>連絡先</h3><p>登録した人に、電話でつながります。</p></div><svg width="25" height="25" style="color:var(--red)"><use href="#icon-phone"/></svg></div><div id="crisis-contacts" class="contact-list"></div><a class="call-119" href="tel:119"><span>今すぐ危険があるときは 119</span><svg width="21" height="21"><use href="#icon-phone"/></svg></a></div>
+          <div class="panel contact-card"><div class="panel-header"><div><h3>連絡先</h3><p>登録した人に、電話でつながります。</p></div><svg width="25" height="25" style="color:var(--red)"><use href="#icon-phone"/></svg></div><div id="crisis-contacts" class="contact-list"></div><a class="call-119" href="tel:119"><span>119に電話する</span><svg width="21" height="21"><use href="#icon-phone"/></svg></a></div>
           <div class="panel" style="margin-top:17px"><div class="panel-header"><div><h3>呼吸を整える</h3><p>できる範囲で。苦しくなったら、いつでもやめてください。</p></div></div><div class="breath"><div class="breath-orb" id="breath-orb"><span class="breath-phase" id="breath-phase">準備ができたら<br>はじめる</span></div><div class="breath-copy"><p>円に合わせて、4秒吸う・4秒止める・4秒吐く・4秒休む、をくり返します。</p><button class="button button-soft" id="breath-toggle">呼吸をはじめる</button></div></div></div>
           <div class="notice" style="margin-top:17px"><svg width="19" height="19"><use href="#icon-info"/></svg><span>今すぐ危険があるときは、119へ電話してください。</span></div>
         </section>
