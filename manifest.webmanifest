@@ -1,0 +1,16 @@
+{
+  "name": "こころの信号",
+  "short_name": "こころの信号",
+  "description": "きょうの調子と、こころのサインを一緒に記録するためのアプリ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f4ee",
+  "theme_color": "#f6f4ee",
+  "lang": "ja",
+  "icons": [{
+    "src": "icon.svg",
+    "sizes": "any",
+    "type": "image/svg+xml",
+    "purpose": "any maskable"
+  }]
+}
