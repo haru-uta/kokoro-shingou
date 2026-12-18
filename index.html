@@ -13,8 +13,8 @@
       --surface: #fffefa;
       --surface-quiet: #efeee7;
       --ink: #183b3d;
-      --ink-soft: #4c6564;
-      --ink-faint: #738281;
+      --ink-soft: #3f5957;
+      --ink-faint: #5e706d;
       --line: #d8dfd8;
       --teal: #1f5a5b;
       --teal-dark: #164344;
@@ -30,7 +30,7 @@
       --radius-md: 18px;
       --radius-sm: 12px;
       --text: 18px;
-      --label: 14px;
+      --label: 15px;
     }
     * { box-sizing: border-box; }
     html { background: var(--paper); scroll-behavior: smooth; }
@@ -54,12 +54,12 @@
     .nav svg { width: 22px; height: 22px; flex: 0 0 auto; }
     .sidebar-note { margin-top: auto; padding: 17px; border: 1px solid var(--line); border-radius: var(--radius-md); color: var(--ink-soft); background: rgba(255,254,250,.58); font-size: 14px; line-height: 1.55; }
     .sidebar-note svg { color: var(--teal); vertical-align: -4px; margin-right: 4px; }
-    .main { min-width: 0; padding: 28px clamp(20px, 5vw, 70px) 64px; }
-    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; max-width: 1030px; margin: 0 auto 30px; }
-    .date-line { color: var(--ink-faint); font-size: 14px; letter-spacing: .04em; }
-    .quiet-link { display: inline-flex; align-items: center; gap: 7px; color: var(--ink-soft); background: transparent; font-size: 14px; }
+    .main { min-width: 0; padding: 28px clamp(24px, 4vw, 32px) 64px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; max-width: 760px; margin: 0 auto 30px; }
+    .date-line { color: var(--ink-faint); font-size: 15px; letter-spacing: .04em; }
+    .quiet-link { display: inline-flex; align-items: center; gap: 7px; color: var(--ink-soft); background: transparent; font-size: 15px; }
     .quiet-link:hover { color: var(--teal); }
-    .content { max-width: 1200px; margin: 0 auto; }
+    .content { max-width: 760px; margin: 0 auto; }
     .view { display: none; animation: rise .16s ease both; }
     .view.active { display: block; }
     @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
@@ -90,7 +90,7 @@
     .card-icon.green { color: var(--green); background: var(--green-wash); }
     .card-icon.yellow { color: var(--yellow); background: var(--yellow-wash); }
     .card-icon.red { color: var(--red); background: var(--red-wash); }
-    .card p { margin-bottom: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.55; }
+    .card p { margin-bottom: 0; color: var(--ink-soft); font-size: 16px; line-height: 1.6; }
     .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 23px; }
     .section-head p { margin-bottom: 0; color: var(--ink-soft); }
     .back-button { display: inline-flex; align-items: center; gap: 5px; margin-bottom: 20px; padding: 4px 0; color: var(--ink-soft); background: transparent; font-size: 15px; }
@@ -99,19 +99,20 @@
     .panel + .panel { margin-top: 17px; }
     .panel-header { display: flex; align-items: start; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
     .panel-header h3 { margin-bottom: 2px; }
-    .panel-header p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+    .panel-header p { margin: 0; color: var(--ink-soft); font-size: 16px; }
     .question { padding: 19px 0; border-top: 1px solid var(--line); }
     .question:first-child { padding-top: 0; border-top: 0; }
     .question-title { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 13px; font-weight: 750; }
-    .selected-readout { color: var(--teal); font-size: 14px; font-weight: 700; }
+    .selected-readout { color: var(--teal-dark); font-size: 15px; font-weight: 700; }
     .scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-    .scale-option { width: 100%; min-width: 48px; min-height: 76px; padding: 8px 4px; border: 1px solid var(--line); border-radius: 14px; color: var(--ink-soft); background: #fff; font-size: 13px; line-height: 1.25; transition: border .2s ease, background .2s ease, transform .2s ease; }
+    .scale-option { position: relative; width: 100%; min-width: 48px; min-height: 76px; padding: 8px 4px; border: 1px solid var(--line); border-radius: 14px; color: var(--ink-soft); background: #fff; font-size: 13px; line-height: 1.25; transition: border .2s ease, background .2s ease, transform .2s ease; }
     .scale-option > span { display: block; white-space: nowrap; font-size: 12px; letter-spacing: -.05em; }
     .scale-option:hover { transform: translateY(-2px); border-color: #9ab8ad; }
     .scale-option[aria-pressed="true"] { border: 2px solid var(--teal); color: var(--teal-dark); background: var(--teal-wash); font-weight: 700; }
+    .scale-option[aria-pressed="true"]::after { content: "✓"; position: absolute; top: 5px; right: 7px; color: var(--teal-dark); font-size: 15px; font-weight: 800; line-height: 1; }
     .face { display: block; width: 42px; height: 42px; margin: 0 auto 5px; color: currentColor; }
     .choice-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
-    .choice { min-height: 53px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-size: 15px; }
+    .choice { min-height: 56px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-size: 16px; }
     .choice[aria-pressed="true"] { border-color: var(--teal); color: var(--teal-dark); background: var(--teal-wash); font-weight: 700; }
     label.field-label { display: block; margin-bottom: 8px; color: var(--ink-soft); font-size: 14px; font-weight: 700; }
     textarea, input[type="text"], input[type="tel"] { width: 100%; padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; outline: 0; background: #fff; }
@@ -131,9 +132,9 @@
     .signal-panel .panel-header h3 { color: var(--ink); }
     .signal-fields { display: grid; gap: 19px; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 9px; }
-    .chip { min-height: 40px; padding: 6px 13px; border: 1px solid var(--line); border-radius: 99px; color: var(--ink-soft); background: #fff; font-size: 14px; }
+    .chip { min-height: 48px; padding: 6px 13px; border: 1px solid var(--line); border-radius: 99px; color: var(--ink-soft); background: #fff; font-size: 15px; }
     .chip[aria-pressed="true"] { color: var(--teal-dark); border-color: #79a399; background: var(--teal-wash); }
-    .small-help { color: var(--ink-faint); font-size: 13px; }
+    .small-help { color: var(--ink-faint); font-size: 13px; line-height: 1.6; }
     .contacts { display: grid; gap: 11px; }
     .contact-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; }
     .remove-contact { display: grid; place-items: center; width: 45px; height: 45px; border-radius: 12px; color: var(--ink-soft); background: var(--surface-quiet); }
@@ -148,7 +149,7 @@
     .contact-link:hover { background: var(--red-wash); }
     .call-119 { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 56px; margin-top: 12px; padding: 14px 16px; border: 1px solid #e1b6ae; border-radius: 13px; color: #8e4c46; background: #fff8f5; text-decoration: none; font-weight: 800; }
     #view-crisis > .call-119 { margin: 0 0 17px; min-height: 64px; padding: 16px 20px; border: 2px solid #a9675f; color: #7c3f39; background: #fff1ed; font-size: 19px; box-shadow: 0 5px 18px rgba(126,63,57,.1); }
-    .chart-summary { margin: 12px 2px 0; color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
+    .chart-summary { margin: 12px 2px 0; color: var(--ink-soft); font-size: 16px; line-height: 1.6; }
     .breath { display: grid; grid-template-columns: 190px 1fr; align-items: center; gap: 26px; }
     .breath-orb { display: grid; place-items: center; width: 170px; height: 170px; border-radius: 50%; color: var(--teal); background: var(--teal-wash); box-shadow: 0 0 0 16px rgba(229,239,235,.6), 0 0 0 32px rgba(229,239,235,.28); }
     .breath-orb.active { animation: breathe 16s ease-in-out infinite; }
@@ -156,11 +157,11 @@
     .breath-phase { text-align: center; font-size: 14px; font-weight: 750; }
     .breath-copy p { color: var(--ink-soft); }
     .chart-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-    .metric-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 13px; border: 1px solid var(--line); border-radius: 99px; color: var(--ink-soft); background: var(--surface); font-size: 14px; }
+    .metric-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 13px; border: 1px solid var(--line); border-radius: 99px; color: var(--ink-soft); background: var(--surface); font-size: 15px; }
     .metric-toggle[aria-pressed="true"] { border-color: currentColor; color: var(--teal-dark); background: var(--teal-wash); }
     .metric-toggle .legend { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
     .periods { display: flex; gap: 6px; margin-bottom: 24px; }
-    .period { min-height: 43px; padding: 0 14px; border-radius: 11px; color: var(--ink-soft); background: var(--surface-quiet); font-size: 14px; }
+    .period { min-height: 48px; padding: 0 14px; border-radius: 11px; color: var(--ink-soft); background: var(--surface-quiet); font-size: 15px; }
     .period[aria-pressed="true"] { color: #fff; background: var(--teal); }
     .chart-wrap { overflow: hidden; width: 100%; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
     #chart { display: block; width: 100%; height: 290px; }
@@ -195,11 +196,17 @@
     .danger-zone h3 { color: #8e4c46; }
     .danger-zone p { color: #704b47 !important; }
     .danger-zone .button-quiet { color: #fff; border-color: #a9675f; background: var(--red); }
+    .danger-help { margin: 12px 0 0; }
+    .confirm-dialog { width: min(420px, calc(100vw - 32px)); padding: 25px; border: 1px solid var(--line); border-radius: 20px; color: var(--ink); background: var(--surface); box-shadow: 0 20px 60px rgba(26,59,61,.2); }
+    .confirm-dialog::backdrop { background: rgba(24,59,61,.35); }
+    .confirm-dialog h3 { margin-bottom: 8px; }
+    .confirm-dialog p { margin-bottom: 10px; color: var(--ink-soft); }
+    .confirm-dialog-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 20px; }
     .hidden { display: none !important; }
     @media (max-width: 760px) {
       .app { display: block; }
       .sidebar { display: none; }
-      .main { padding: 20px 16px 105px; }
+      .main { padding: 20px 16px 120px; }
       .topbar { margin-bottom: 22px; }
       .hero { padding: 25px 22px; border-radius: 23px; }
       .hero-actions { gap: 8px; margin-top: 20px; }
@@ -217,11 +224,13 @@
       .breath-copy { text-align: left; }
       .setting-row { align-items: start; }
       .setting-row > .segmented, .setting-row > .switch { margin-top: 2px; }
-      .bottom-nav { position: fixed; z-index: 5; left: 10px; right: 10px; bottom: 10px; display: grid; grid-template-columns: repeat(5, 1fr); padding: 7px; border: 1px solid var(--line); border-radius: 19px; background: rgba(255,254,250,.94); box-shadow: var(--shadow); backdrop-filter: blur(12px); }
-      .bottom-nav button { display: grid; justify-items: center; gap: 2px; min-height: 68px; padding: 5px 2px; border-radius: 13px; color: var(--ink-faint); background: transparent; font-size: 14px; line-height: 1.2; }
+      .bottom-nav { position: fixed; z-index: 5; left: 10px; right: 10px; bottom: 10px; height: 72px; display: grid; grid-template-columns: repeat(5, 1fr); padding: 4px 6px; border: 1px solid var(--line); border-radius: 19px; background: rgba(255,254,250,.94); box-shadow: var(--shadow); backdrop-filter: blur(12px); }
+      .bottom-nav button { display: grid; justify-items: center; gap: 2px; min-height: 62px; padding: 4px 2px; border-radius: 13px; color: var(--ink-faint); background: transparent; font-size: 14px; line-height: 1.2; }
+      .bottom-nav button span { display: block; white-space: nowrap; }
+      .bottom-nav button:nth-child(2) span, .bottom-nav button:nth-child(3) span, .bottom-nav button:nth-child(5) span { transform: scaleX(.7); transform-origin: center; }
       .bottom-nav button[aria-current="page"] { color: var(--teal-dark); background: var(--teal-wash); font-weight: 700; }
       .bottom-nav svg { width: 24px; height: 24px; }
-      .toast { bottom: 110px; max-width: calc(100vw - 32px); }
+      .toast { bottom: 176px; max-width: calc(100vw - 32px); }
     }
     @media (min-width: 900px) {
       .home-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr); gap: 18px; align-items: stretch; }
@@ -300,22 +309,23 @@
 
         <section class="view" id="view-crisis" data-view-panel="crisis">
           <button class="back-button" data-view="home"><svg width="18" height="18"><use href="#icon-back"/></svg>ホームへ</button>
-          <div class="crisis-intro"><div class="eyebrow">つらいときのために</div><h2>いまつらいとき</h2><p>ここでは、赤の計画と連絡先を確認できます。急がなくて大丈夫です。できそうなことを、ひとつずつ。</p></div>
+          <div class="crisis-intro"><div class="eyebrow">つらいときのために</div><h2>いまつらいとき</h2><p>ここでは、赤の計画と連絡先を確認できます。できそうなことを、ひとつずつ。</p></div>
           <div class="crisis-grid"><div class="panel crisis-card"><h3>自分でできること</h3><div id="crisis-self" class="small-help">計画に登録した内容がここに表示されます。</div></div><div class="panel crisis-card"><h3>まわりにしてほしいこと</h3><div id="crisis-others" class="small-help">計画に登録した内容がここに表示されます。</div></div></div>
-          <div class="panel contact-card"><div class="panel-header"><div><h3>連絡先</h3><p>登録した人に、電話でつながります。</p></div><svg width="25" height="25" style="color:var(--red)"><use href="#icon-phone"/></svg></div><div id="crisis-contacts" class="contact-list"></div><a class="call-119" href="tel:119"><span>緊急のときは 119</span><svg width="21" height="21"><use href="#icon-phone"/></svg></a></div>
+          <div class="panel contact-card"><div class="panel-header"><div><h3>連絡先</h3><p>登録した人に、電話でつながります。</p></div><svg width="25" height="25" style="color:var(--red)"><use href="#icon-phone"/></svg></div><div id="crisis-contacts" class="contact-list"></div><a class="call-119" href="tel:119"><span>今すぐ危険があるときは 119</span><svg width="21" height="21"><use href="#icon-phone"/></svg></a></div>
           <div class="panel" style="margin-top:17px"><div class="panel-header"><div><h3>呼吸を整える</h3><p>できる範囲で。苦しくなったら、いつでもやめてください。</p></div></div><div class="breath"><div class="breath-orb" id="breath-orb"><span class="breath-phase" id="breath-phase">準備ができたら<br>はじめる</span></div><div class="breath-copy"><p>円に合わせて、4秒吸う・4秒止める・4秒吐く・4秒休む、をくり返します。</p><button class="button button-soft" id="breath-toggle">呼吸をはじめる</button></div></div></div>
-          <div class="notice" style="margin-top:17px"><svg width="19" height="19"><use href="#icon-info"/></svg><span>ここに載せるのは、あなたが登録した連絡先と 119 だけです。相談電話の番号は［要確認］のため掲載していません。</span></div>
+          <div class="notice" style="margin-top:17px"><svg width="19" height="19"><use href="#icon-info"/></svg><span>今すぐ危険があるときは、119へ電話してください。</span></div>
         </section>
 
         <section class="view" id="view-settings" data-view-panel="settings">
           <button class="back-button" data-view="home"><svg width="18" height="18"><use href="#icon-back"/></svg>ホームへ</button>
           <div class="section-head"><div><div class="eyebrow">この端末の設定</div><h2>設定</h2><p>見やすさと、記録の管理を設定します。</p></div></div>
-          <div class="panel settings-grid"><div class="setting-row"><div><h3>文字の大きさ</h3><p>本文やボタンの文字を大きくします。</p></div><div class="segmented" id="font-size-setting"><button data-font="normal" aria-pressed="true">標準</button><button data-font="large" aria-pressed="false">大きめ</button></div></div><div class="setting-row"><div><h3>動きを減らす</h3><p>アニメーションを控えめにします。</p></div><button class="switch" id="motion-switch" role="switch" aria-checked="false" aria-label="動きを減らす"></button></div><div><h3>データの管理</h3><p style="color:var(--ink-soft);font-size:14px">記録や計画は、この端末の中だけに保存されます。</p><div class="data-actions"><button class="button button-soft" id="export-data"><svg width="19" height="19"><use href="#icon-download"/></svg>データを書き出す</button><button class="button button-quiet" id="import-data"><svg width="19" height="19"><use href="#icon-upload"/></svg>データを読み込む</button><input class="hidden" type="file" id="import-file" accept="application/json"></div><div class="privacy-note" style="margin-top:14px"><svg width="17" height="17"><use href="#icon-info"/></svg> 外部への通信・解析・文字や画像の読み込みはありません。</div></div><div style="padding-top:12px"><h3>すべてのデータを消す</h3><p style="color:var(--ink-soft);font-size:14px">記録・計画・連絡先をこの端末から削除します。</p><button class="button button-quiet" id="clear-data">データをすべて消す</button></div></div>
+          <div class="panel settings-grid"><div class="setting-row"><div><h3>文字の大きさ</h3><p>本文やボタンの文字を大きくします。</p></div><div class="segmented" id="font-size-setting"><button data-font="normal" aria-pressed="true">標準</button><button data-font="large" aria-pressed="false">大きめ</button></div></div><div class="setting-row"><div><h3>動きを減らす</h3><p>アニメーションを控えめにします。</p></div><button class="switch" id="motion-switch" role="switch" aria-checked="false" aria-label="動きを減らす"></button></div><div><h3>データの管理</h3><p style="color:var(--ink-soft);font-size:14px">記録や計画は、この端末の中だけに保存されます。</p><div class="data-actions"><button class="button button-soft" id="export-data"><svg width="19" height="19"><use href="#icon-download"/></svg>データを書き出す</button><button class="button button-quiet" id="import-data"><svg width="19" height="19"><use href="#icon-upload"/></svg>データを読み込む</button><input class="hidden" type="file" id="import-file" accept="application/json"></div><div class="privacy-note" style="margin-top:14px"><svg width="17" height="17"><use href="#icon-info"/></svg> 外部への通信・解析・文字や画像の読み込みはありません。</div></div><div style="padding-top:12px"><h3>すべてのデータを消す</h3><p style="color:var(--ink-soft);font-size:14px">記録・計画・連絡先をこの端末から削除します。</p><button class="button button-quiet" id="clear-data">データをすべて消す</button><p class="small-help danger-help">削除前に必要な記録は、先に「データを書き出す」で保存できます。</p></div></div>
         </section>
       </div>
     </main>
   </div>
-  <nav class="bottom-nav" aria-label="メインメニュー"><button data-view="home" aria-current="page"><svg><use href="#icon-home"/></svg><span>ホーム</span></button><button data-view="checkin"><svg><use href="#icon-check"/></svg><span>記録</span></button><button data-view="plan"><svg><use href="#icon-plan"/></svg><span>計画</span></button><button data-view="reflection"><svg><use href="#icon-chart"/></svg><span>ふりかえり</span></button><button data-view="crisis"><svg><use href="#icon-heart"/></svg><span>つらいとき</span></button></nav>
+  <dialog id="clear-data-dialog" class="confirm-dialog" aria-labelledby="clear-data-title"><h3 id="clear-data-title">データをすべて消しますか？</h3><p>記録・計画・連絡先がこの端末から削除されます。</p><p class="small-help">残したいときは、先に「データを書き出す」を使ってください。</p><div class="confirm-dialog-actions"><button type="button" class="button button-quiet" id="cancel-clear-data">やめる</button><button type="button" class="button button-red" id="confirm-clear-data">削除する</button></div></dialog>
+  <nav class="bottom-nav" aria-label="メインメニュー"><button data-view="home" aria-current="page"><svg><use href="#icon-home"/></svg><span>ホーム</span></button><button data-view="checkin"><svg><use href="#icon-check"/></svg><span>きょうの調子</span></button><button data-view="plan"><svg><use href="#icon-plan"/></svg><span>わたしの信号</span></button><button data-view="reflection"><svg><use href="#icon-chart"/></svg><span>ふりかえり</span></button><button data-view="crisis"><svg><use href="#icon-heart"/></svg><span>いまつらいとき</span></button></nav>
   <div class="toast" id="toast" role="status" aria-live="polite"><svg width="19" height="19"><use href="#icon-check"/></svg><span></span></div>
   <script>
     (() => {
@@ -352,14 +362,15 @@
       function ensureDangerZone() { const button=$('#clear-data'); if(button&&button.parentElement)button.parentElement.classList.add('danger-zone'); }
       function moveEmergencyCall() { const view=$('#view-crisis'), call=$('.call-119',view), intro=$('.crisis-intro',view); if(view&&call&&intro&&call.parentElement!==view)view.insertBefore(call,intro); }
       function ensureChartSummary() { const wrap=$('.chart-wrap', $('#view-reflection')); if(!wrap||$('#chart-summary'))return; const summary=document.createElement('p'); summary.id='chart-summary'; summary.className='chart-summary'; summary.setAttribute('aria-live','polite'); wrap.insertAdjacentElement('afterend',summary); }
-      function renderChartSummary(records) { ensureChartSummary(); const summary=$('#chart-summary'); if(!summary)return; if(!records.length){summary.textContent='記録が増えると、ここに推移の要約を表示します。';return;} const latest=records.slice().sort((a,b)=>b.date.localeCompare(a.date))[0]; const values=selectedMetrics.map(key=>`${metricNames[key]} ${latest[key]} / 5`).join('、'); summary.textContent=`最新の記録（${formatDate(latest.date)}）：${values}。数値は1〜5で表示します。`; }
+      function renderChartSummary(records) { ensureChartSummary(); const summary=$('#chart-summary'); if(!summary)return; if(!records.length){summary.textContent='記録が増えると、ここに推移の要約を表示します。';return;} const latest=records.slice().sort((a,b)=>b.date.localeCompare(a.date))[0]; const values=selectedMetrics.map(key=>`${metricNames[key]}${latest[key]}／5`).join('、'); summary.textContent=`${formatDate(latest.date)} ${values}`; }
       function bindPlanAutosave() { if(planAutosaveBound)return; planAutosaveBound=true; document.addEventListener('input',event=>{if(event.target.matches('#signal-panels textarea')){collectPlan();saveState();setPlanSaveState('下書き保存済み',true);}}); document.addEventListener('click',event=>{if(event.target.closest('#signal-panels .chip'))setTimeout(()=>{saveState();setPlanSaveState('下書き保存済み',true);},0); if(event.target.closest('#save-plan'))setPlanSaveState('保存済み'); if(event.target.closest('.period'))setTimeout(()=>renderChartSummary(state.records.filter(r=>r.date>=dateDaysAgo(selectedPeriod))),0);}); }
-      function bindSafetyControls() { if(safetyControlsBound)return; safetyControlsBound=true; let confirmTimer; document.addEventListener('click',event=>{const button=event.target.closest('#clear-data'); if(!button)return; if(button.dataset.confirmStep==='1'){button.dataset.confirmStep='0';button.textContent='データをすべて消す';clearTimeout(confirmTimer);return;} button.dataset.confirmStep='1';button.textContent='もう一度押して削除';clearTimeout(confirmTimer);confirmTimer=setTimeout(()=>{button.dataset.confirmStep='0';button.textContent='データをすべて消す';},3500);}); }
+      function clearAllData() { state=clone(defaultState); saveState(); selectedScores={mood:null,sleep:null,appetite:null,anxiety:null,fatigue:null}; selectedMedication=null; renderScaleQuestions(); renderMedication(); renderPlan(); renderContacts(); renderReflection(); renderCrisis(); showToast('データを消去しました'); }
+      function bindSafetyControls() { if(safetyControlsBound)return; safetyControlsBound=true; const dialog=$('#clear-data-dialog'); $('#clear-data').addEventListener('click',()=>{ if(dialog?.showModal) dialog.showModal(); else if(window.confirm('データをすべて消しますか？')) clearAllData(); }); $('#cancel-clear-data').addEventListener('click',()=>dialog.close()); $('#confirm-clear-data').addEventListener('click',()=>{dialog.close();clearAllData();}); }
       function enhanceLayout() { ensurePlanStatus(); ensureDangerZone(); moveEmergencyCall(); ensureChartSummary(); renderChartSummary(state.records.filter(r=>r.date>=dateDaysAgo(selectedPeriod))); bindPlanAutosave(); bindSafetyControls(); }
       function setView(view) { currentView = view; $$('.view').forEach(el => el.classList.toggle('active', el.dataset.viewPanel === view)); $$('[data-view]').forEach(el => { if (el.tagName === 'BUTTON') el.setAttribute('aria-current', el.dataset.view === view ? 'page' : 'false'); }); if (view === 'plan') renderPlan(); if (view === 'reflection') { renderReflection(); renderChartSummary(state.records.filter(r=>r.date>=dateDaysAgo(selectedPeriod))); } if (view === 'crisis') renderCrisis(); window.scrollTo({top:0, behavior: state.settings.reduceMotion ? 'auto':'smooth'}); }
       function bindNavigation() { $$('[data-view]').forEach(el => el.addEventListener('click', () => setView(el.dataset.view))); }
       function faceSvg(n) { const eyes = n < 2 ? '<circle cx="8" cy="10" r="1.2" fill="currentColor"/><circle cx="19" cy="10" r="1.2" fill="currentColor"/>' : '<circle cx="8" cy="10" r="1.2" fill="currentColor"/><circle cx="19" cy="10" r="1.2" fill="currentColor"/>'; const mouth = n === 0 ? '<path d="M8 21c3-3 8-3 11 0"/>' : n === 1 ? '<path d="M8 20c3-1 8-1 11 0"/>' : n === 2 ? '<path d="M8 19h11"/>' : n === 3 ? '<path d="M8 18c3 2 8 2 11 0"/>' : '<path d="M8 17c3 3 8 3 11 0"/>'; return `<svg class="face" viewBox="0 0 27 27" aria-hidden="true"><circle cx="13.5" cy="13.5" r="11.5" fill="none" stroke="currentColor" stroke-width="1.6"/>${eyes}${mouth}</svg>`; }
-      function renderScaleQuestions() { $('#scale-questions').innerHTML = questions.map(([key,title]) => `<div class="question"><div class="question-title"><span>${title}</span><span class="selected-readout" id="readout-${key}"></span></div><div class="scale" role="group" aria-label="${title}の5段階">${labels.map((label,i) => `<button class="scale-option" data-score-key="${key}" data-score="${i+1}" aria-pressed="false">${faceSvg(i)}<span>${label}</span></button>`).join('')}</div></div>`).join(''); $$('.scale-option').forEach(btn => btn.addEventListener('click', () => { const key=btn.dataset.scoreKey; selectedScores[key]=Number(btn.dataset.score); $$(`[data-score-key="${key}"]`).forEach(b=>b.setAttribute('aria-pressed', b===btn?'true':'false')); $(`#readout-${key}`).textContent = `${btn.dataset.score} / 5`; })); }
+      function renderScaleQuestions() { $('#scale-questions').innerHTML = questions.map(([key,title]) => `<div class="question"><div class="question-title"><span>${title}</span><span class="selected-readout" id="readout-${key}">評価：未選択</span></div><div class="scale" role="group" aria-label="${title}の5段階">${labels.map((label,i) => `<button class="scale-option" data-score-key="${key}" data-score="${i+1}" aria-label="${label}、評価${i+1}／5" aria-pressed="false">${faceSvg(i)}<span>${label}</span></button>`).join('')}</div></div>`).join(''); $$('.scale-option').forEach(btn => btn.addEventListener('click', () => { const key=btn.dataset.scoreKey; selectedScores[key]=Number(btn.dataset.score); $$(`[data-score-key="${key}"]`).forEach(b=>b.setAttribute('aria-pressed', b===btn?'true':'false')); $(`#readout-${key}`).textContent = `評価：${btn.dataset.score}／5・${btn.querySelector('span').textContent}`; })); }
       function renderMedication() { $$('#medication-choice .choice').forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.value === selectedMedication ? 'true':'false')); }
       function getToday() { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
       function formatDate(dateStr) { const d=new Date(`${dateStr}T00:00:00`); return `${d.getMonth()+1}/${d.getDate()}`; }
@@ -377,7 +388,7 @@
       function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));}
       function renderSettings(){ $$('#font-size-setting button').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.font===state.settings.font)); $('#motion-switch').setAttribute('aria-checked',String(state.settings.reduceMotion)); document.body.classList.toggle('large-type',state.settings.font==='large'); document.body.classList.toggle('reduce-motion',state.settings.reduceMotion); }
       function exportData(){const blob=new Blob([JSON.stringify({app:'こころの信号',version:1,exportedAt:new Date().toISOString(),data:state},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`kokoro-shingou-${getToday()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);showToast('データを書き出しました');}
-      function bindEvents(){ bindNavigation(); renderScaleQuestions(); renderMedication(); renderPlan(); renderContacts(); renderReflection(); renderSettings(); $('#today-label').textContent=new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'}).format(new Date()); $$('#medication-choice .choice').forEach(btn=>btn.addEventListener('click',()=>{selectedMedication=btn.dataset.value;renderMedication();})); $('#save-checkin').addEventListener('click',saveCheckin); $('#save-plan').addEventListener('click',savePlan); $('#add-contact').addEventListener('click',()=>{state.contacts.push({name:'',phone:''});saveState();renderContacts();}); $$('.period').forEach(btn=>btn.addEventListener('click',()=>{selectedPeriod=Number(btn.dataset.period);$$('.period').forEach(b=>b.setAttribute('aria-pressed',b===btn?'true':'false'));renderReflection();})); let breathTimer=null; let breathIndex=0; const breathLabels=['吸う','止める','吐く','休む']; const updateBreath=()=>{$('#breath-phase').textContent=breathLabels[breathIndex]; breathIndex=(breathIndex+1)%breathLabels.length;}; $('#breath-toggle').addEventListener('click',()=>{const orb=$('#breath-orb');const active=orb.classList.toggle('active');$('#breath-toggle').textContent=active?'呼吸をやめる':'呼吸をはじめる';if(active){breathIndex=0;updateBreath();breathTimer=setInterval(updateBreath,4000);}else{clearInterval(breathTimer);breathTimer=null;$('#breath-phase').innerHTML='準備ができたら<br>はじめる';}}); $$('#font-size-setting button').forEach(btn=>btn.addEventListener('click',()=>{state.settings.font=btn.dataset.font;saveState();renderSettings();})); $('#motion-switch').addEventListener('click',()=>{state.settings.reduceMotion=!state.settings.reduceMotion;saveState();renderSettings();}); $('#export-data').addEventListener('click',exportData); $('#import-data').addEventListener('click',()=>$('#import-file').click()); $('#import-file').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result);if(!parsed.data||!parsed.data.plan)throw new Error();state=Object.assign(clone(defaultState),parsed.data);saveState();renderPlan();renderContacts();renderSettings();renderCrisis();renderReflection();showToast('データを読み込みました');}catch{showToast('読み込めるJSONではありません');}e.target.value='';};reader.readAsText(file);}); let clearStep=0; $('#clear-data').addEventListener('click',()=>{clearStep++;if(clearStep===1){showToast('もう一度押すと、すべて消去します');setTimeout(()=>clearStep=0,3500);}else{state=clone(defaultState);saveState();selectedScores={mood:null,sleep:null,appetite:null,anxiety:null,fatigue:null};selectedMedication=null;renderScaleQuestions();renderMedication();renderPlan();renderContacts();renderReflection();renderCrisis();clearStep=0;showToast('データを消去しました');}}); }
+      function bindEvents(){ bindNavigation(); renderScaleQuestions(); renderMedication(); renderPlan(); renderContacts(); renderReflection(); renderSettings(); $('#today-label').textContent=new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'}).format(new Date()); $$('#medication-choice .choice').forEach(btn=>btn.addEventListener('click',()=>{selectedMedication=btn.dataset.value;renderMedication();})); $('#save-checkin').addEventListener('click',saveCheckin); $('#save-plan').addEventListener('click',savePlan); $('#add-contact').addEventListener('click',()=>{state.contacts.push({name:'',phone:''});saveState();renderContacts();}); $$('.period').forEach(btn=>btn.addEventListener('click',()=>{selectedPeriod=Number(btn.dataset.period);$$('.period').forEach(b=>b.setAttribute('aria-pressed',b===btn?'true':'false'));renderReflection();})); let breathTimer=null; let breathIndex=0; const breathLabels=['吸う','止める','吐く','休む']; const updateBreath=()=>{$('#breath-phase').textContent=breathLabels[breathIndex]; breathIndex=(breathIndex+1)%breathLabels.length;}; $('#breath-toggle').addEventListener('click',()=>{const orb=$('#breath-orb');const active=orb.classList.toggle('active');$('#breath-toggle').textContent=active?'呼吸をやめる':'呼吸をはじめる';if(active){breathIndex=0;updateBreath();breathTimer=setInterval(updateBreath,4000);}else{clearInterval(breathTimer);breathTimer=null;$('#breath-phase').innerHTML='準備ができたら<br>はじめる';}}); $$('#font-size-setting button').forEach(btn=>btn.addEventListener('click',()=>{state.settings.font=btn.dataset.font;saveState();renderSettings();})); $('#motion-switch').addEventListener('click',()=>{state.settings.reduceMotion=!state.settings.reduceMotion;saveState();renderSettings();}); $('#export-data').addEventListener('click',exportData); $('#import-data').addEventListener('click',()=>$('#import-file').click()); $('#import-file').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result);if(!parsed.data||!parsed.data.plan)throw new Error();state=Object.assign(clone(defaultState),parsed.data);saveState();renderPlan();renderContacts();renderSettings();renderCrisis();renderReflection();showToast('データを読み込みました');}catch{showToast('読み込めるデータではありません');}e.target.value='';};reader.readAsText(file);}); }
       setTimeout(()=>{bindEvents(); enhanceLayout();},0);
     })();
   </script>
