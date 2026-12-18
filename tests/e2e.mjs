@@ -142,8 +142,8 @@ async function runScenario(width, height) {
   check(`${label}: 信号の計画画面が表示される`, await evaluate(`document.querySelector('#view-plan').classList.contains('active') && document.querySelectorAll('.signal-panel').length === 3`));
   check(`${label}: 保存の知らせが表示される`, await evaluate(`document.querySelector('#toast').classList.contains('show')`));
   if (width <= 760) check(`${label}: 保存の知らせが下部タブに重ならない`, await evaluate(`document.querySelector('#toast').getBoundingClientRect().bottom <= document.querySelector('.bottom-nav').getBoundingClientRect().top`));
-  await wait(2700);
-  check(`${label}: 保存の知らせが2.5秒後に消える`, await evaluate(`!document.querySelector('#toast').classList.contains('show')`));
+  await wait(5000);
+  check(`${label}: 保存の知らせが5秒以内に消える（見逃さないよう4.5秒出す）`, await evaluate(`!document.querySelector('#toast').classList.contains('show')`));
   await commonVisualChecks(`${label} 計画`);
   await layoutCheck(`${label} 計画`);
 
