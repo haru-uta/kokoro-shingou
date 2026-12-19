@@ -98,7 +98,7 @@ async function layoutCheck(label) {
 }
 
 async function commonVisualChecks(label) {
-  check(`${label}: 画面に英字の文がない`, !(await evaluate(`/[A-Za-z]/.test(document.body.innerText)`)));
+  check(`${label}: 画面に英字の文がない`, !(await evaluate(`/[A-Za-z]/.test(document.body.innerText.split('#いのちSOS').join(''))`)));
   check(`${label}: 切り替えの動きが200ms以内`, await evaluate(`parseFloat(getComputedStyle(document.querySelector('.view')).animationDuration) <= 0.2`));
 }
 
@@ -151,7 +151,13 @@ async function runScenario(width, height) {
   await commonVisualChecks(`${label} いまつらいとき`);
   await screenshot(`${prefix}-05-crisis`);
   check(`${label}: いまつらいときに119がある`, await evaluate(`document.querySelector('.call-119').getAttribute('href') === 'tel:119'`));
-  check(`${label}: 危機時に確認前の相談電話番号を埋め込んでいない`, await evaluate(`!document.querySelector('#view-crisis').textContent.match(/0120|0570|#7119/)`));
+  // 全国の相談電話は 2026-12-19 に厚労省と各団体のページで確かめた4つだけ（docs/spec.md）。ほかの番号を足すときは確かめてから、この一覧も直す
+  check(`${label}: 相談電話は確かめた4つだけ`, await evaluate(`JSON.stringify([...document.querySelectorAll('#view-crisis .hotline')].map(a=>a.getAttribute('href')))`) === JSON.stringify(['tel:0120279338','tel:0120061338','tel:0120783556','tel:0570064556']));
+  check(`${label}: 相談電話の表示と電話先が同じ`, await evaluate(`[...document.querySelectorAll('#view-crisis .hotline')].every(a=>a.getAttribute('href')==='tel:'+a.querySelector('strong').textContent.replace(/-/g,''))`));
+  check(`${label}: 相談電話の名前と時間の文言が確かめたとおり`, await evaluate(`JSON.stringify([...document.querySelectorAll('#view-crisis .hotline')].map(a=>a.querySelector('b').textContent+'｜'+a.querySelector('small').innerText.replace(/\\n/g,'／')))`) === JSON.stringify(['よりそいホットライン｜24時間・通話無料','#いのちSOS｜いまは9:00〜22:30（短縮中）・通話無料','いのちの電話｜毎日16:00〜21:00・通話無料／毎月10日は朝8:00〜翌朝8:00','こころの健康相談統一ダイヤル｜お住まいの都道府県の窓口につながります。／受付の時間は地域で違います。／通話料がかかります。／050で始まる電話からはつながりません。']));
+  check(`${label}: 相談電話の欄で119を先に案内`, await evaluate(`document.querySelector('.hotline-card p').textContent.startsWith('今すぐ危険があるときは、119へ')`));
+  check(`${label}: 確かめた日を表示`, await evaluate(`document.querySelector('.hotline-card').textContent.includes('2026年12月19日に確かめた')`));
+  check(`${label}: 確かめていない番号が無い`, await evaluate(`(document.querySelector('#view-crisis').textContent.match(/0(120|570)-?[0-9-]+/g)||[]).every(n=>['0120-279-338','0120-061-338','0120-783-556','0570-064-556'].includes(n))`));
   await layoutCheck(`${label} いまつらいとき`);
 
   await clickView('settings');
