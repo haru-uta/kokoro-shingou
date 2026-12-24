@@ -289,7 +289,21 @@
       <div class="sidebar-note"><svg width="17" height="17"><use href="#icon-info"/></svg> このブラウザ内に保存され、同じ端末・ブラウザを使う人が見られる場合があります。サーバーには送信しません。</div>
     </aside>
     <main class="main">
-      <div style="max-width:760px;margin:0 auto 12px"><a class="to-iriguchi" href="https://haruuta-iriguchi-d4c69g5w.web.app/" target="_top" style="display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-soft);font-size:16px;font-weight:600;text-decoration:none">← 入口へもどる</a></div><style>@media print{.to-iriguchi{display:none!important}}</style>
+      <div id="toIriguchi" hidden style="max-width:760px;margin:0 auto 12px"><a class="to-iriguchi" href="https://haruuta-iriguchi-d4c69g5w.web.app/" target="_top" style="display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-soft);font-size:16px;font-weight:600;text-decoration:none">← 入口へもどる</a></div><style>#toIriguchi[hidden]{display:none!important}@media print{.to-iriguchi{display:none!important}}</style>
+      <script>
+        // 「入口へもどる」は職員の入口から開いたときだけ出す（2026-12-24 代表選択A）。
+        // 入口はこのページを ?from=iriguchi 付きで開く。同じタブで読み込み直しても出るよう、タブの中だけ覚える。
+        // 利用者さんが住所を直接開いたときは出さない（押すと職員のログイン画面へ移って迷うため）。
+        (function () {
+          var fromPortal = false;
+          try { fromPortal = new URLSearchParams(location.search).get('from') === 'iriguchi'; } catch (e) {}
+          try {
+            if (fromPortal) sessionStorage.setItem('kokoroFromIriguchi', '1');
+            else fromPortal = sessionStorage.getItem('kokoroFromIriguchi') === '1';
+          } catch (e) {}
+          if (fromPortal) document.getElementById('toIriguchi').hidden = false;
+        })();
+      </script>
       <div class="topbar"><div class="date-line" id="today-label"></div><button class="quiet-link" data-view="settings"><svg width="18" height="18"><use href="#icon-settings"/></svg>設定</button></div>
       <div class="content">
         <section class="view active" id="view-home" data-view-panel="home">
